@@ -22,6 +22,18 @@
 
 # CELL ********************
 
+# MAGIC %%configure -f
+# MAGIC { "defaultLakehouse": { "name": "LH_Bronze" } }
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
 # MAGIC %%sql
 # MAGIC CREATE SCHEMA IF NOT EXISTS test;
 # MAGIC 
@@ -44,5 +56,19 @@
 
 # META {
 # META   "language": "sparksql",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+ctx = notebookutils.runtime.context
+print("notebook runs in:", ctx["currentWorkspaceName"], ctx["currentWorkspaceId"])
+print("default lakehouse:", spark.conf.get("trident.lakehouse.id"),
+      "in workspace", spark.conf.get("trident.workspace.id"))
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
 # META   "language_group": "synapse_pyspark"
 # META }
