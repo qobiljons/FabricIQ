@@ -1,7 +1,0 @@
-model Model
-
-ref table UserRole
-ref table Projects
-
-ref namespace default
-

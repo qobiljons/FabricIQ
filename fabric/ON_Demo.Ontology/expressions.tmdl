@@ -1,9 +1,0 @@
-expression 'DirectQuery to AS - e1eeda9f-3ec7-41a8-8526-c4cee72f16b2/dff5c91f-71ec-436f-b7d6-e4c353f6aa0d' =
-		let
-		    Source = AnalysisServices.Database("powerbi://api.powerbi.com/v1.0/myorg/WORKSPACE_NAME_PLACEHOLDER", "RLS_Demo"),
-		    Cubes = Table.Combine(Source[Data]),
-		    Cube = Cubes{[Id="Model", Kind="Cube"]}[Data]
-		in
-		    Cube
-	lineageTag: 2eb1bdbc-148b-422b-8ea8-8514a9393429
-
