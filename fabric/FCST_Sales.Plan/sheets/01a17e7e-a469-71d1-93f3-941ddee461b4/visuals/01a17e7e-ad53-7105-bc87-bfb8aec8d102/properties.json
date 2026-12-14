@@ -1,0 +1,1117 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/Planning/Properties/1.0.0/schema.json",
+  "eventTriggers": [],
+  "properties": {
+    "advanceLookup": [],
+    "dimension": {
+      "height": 0.49,
+      "width": 0.99
+    },
+    "layerProperties": {
+      "layerProperties": {
+        "groupIds": [],
+        "isHidden": false,
+        "name": "Planning"
+      },
+      "order": 0
+    },
+    "pivotAssignments": [
+      {
+        "bucketId": "rows",
+        "columnName": "Region",
+        "columnType": "Column",
+        "contents": "",
+        "dataRoleType": "Grouping",
+        "dataType": "String",
+        "distinctValueCount": 0,
+        "formatString": "",
+        "id": "dim_store[Region]",
+        "isFlatHierarchy": false,
+        "name": "Region",
+        "order": 0,
+        "sourceId": "dim_store[Region]",
+        "sourceType": "PowerBI",
+        "tableName": "dim_store"
+      },
+      {
+        "bucketId": "rows",
+        "columnName": "StoreName",
+        "columnType": "Column",
+        "contents": "",
+        "dataRoleType": "Grouping",
+        "dataType": "String",
+        "distinctValueCount": 0,
+        "formatString": "",
+        "id": "dim_store[StoreName]",
+        "isFlatHierarchy": false,
+        "name": "StoreName",
+        "order": 1,
+        "sourceId": "dim_store[StoreName]",
+        "sourceType": "PowerBI",
+        "tableName": "dim_store"
+      },
+      {
+        "bucketId": "columns",
+        "columnName": "Year",
+        "columnType": "Column",
+        "contents": "",
+        "dataRoleType": "Grouping",
+        "dataType": "Int64",
+        "distinctValueCount": 0,
+        "formatString": "",
+        "id": "dim_date[Year]",
+        "isFlatHierarchy": false,
+        "name": "Year",
+        "order": 0,
+        "sourceId": "dim_date[Year]",
+        "sourceType": "PowerBI",
+        "tableName": "dim_date"
+      },
+      {
+        "bucketId": "columns",
+        "columnName": "MonthName",
+        "columnType": "Column",
+        "contents": "",
+        "dataRoleType": "Grouping",
+        "dataType": "String",
+        "distinctValueCount": 0,
+        "formatString": "",
+        "id": "dim_date[MonthName]",
+        "isFlatHierarchy": false,
+        "name": "MonthName",
+        "order": 1,
+        "sourceId": "dim_date[MonthName]",
+        "sourceType": "PowerBI",
+        "tableName": "dim_date"
+      },
+      {
+        "bucketId": "ameasure",
+        "columnName": "Total Revenue",
+        "columnType": "Measure",
+        "contents": "",
+        "customName": "Total Revenue",
+        "dataRoleType": "Measure",
+        "dataType": "Double",
+        "distinctValueCount": 0,
+        "formatString": "$#,0",
+        "id": "fact_sales[Total Revenue]",
+        "isFlatHierarchy": false,
+        "measureGuid": "6130577993243468092",
+        "name": "Total Revenue",
+        "order": 0,
+        "sourceId": "fact_sales[Total Revenue]",
+        "sourceType": "PowerBI",
+        "tableName": "fact_sales"
+      }
+    ],
+    "position": {
+      "x": 0.005,
+      "y": 0.005
+    },
+    "splitByCategory": {
+      "pivotValueAssignments": [],
+      "splitByCategoryAssignments": [],
+      "splitByCategoryItems": [],
+      "splitByDelimiter": "-"
+    },
+    "superFilterAssignments": [
+      {
+        "bucketId": "rows",
+        "configuration": {
+          "filterMode": "basic",
+          "filterOperator": "is",
+          "hide": false,
+          "isExpanded": false,
+          "locked": false,
+          "measureSearch": true,
+          "name": "Region",
+          "paneWidth": 200,
+          "selectAll": true,
+          "sheetDataItemAggregationType": "sum",
+          "singleSelect": false,
+          "sort": [
+            {
+              "columnId": "dim_store[Region]",
+              "columnName": "Region",
+              "direction": "ASC",
+              "id": "dim_store[Region]"
+            }
+          ],
+          "toolBarTrigger": false,
+          "topN": {
+            "displayOthers": true,
+            "otherLabel": "Others",
+            "rankMeasure": "",
+            "rankMeasureLabel": "",
+            "rankMode": "TOP",
+            "rankType": "value",
+            "rankValue": 5
+          },
+          "visualType": "FACET"
+        },
+        "filter": [],
+        "filterLevel": "visual",
+        "id": "filter_1793123630583_xyf2s9f7t",
+        "isDaxMeasure": false,
+        "isDefault": true,
+        "isDefaultMeasure": false,
+        "pivotAssignments": [
+          {
+            "bucketId": "rows",
+            "columnName": "Region",
+            "columnType": "Column",
+            "contents": "",
+            "dataRoleType": "Grouping",
+            "dataType": "String",
+            "distinctValueCount": 0,
+            "formatString": "",
+            "id": "dim_store[Region]",
+            "isFlatHierarchy": false,
+            "name": "Region",
+            "order": 0,
+            "sourceId": "dim_store[Region]",
+            "sourceType": "PowerBI",
+            "tableName": "dim_store"
+          }
+        ],
+        "position": "RIGHT"
+      },
+      {
+        "bucketId": "rows",
+        "configuration": {
+          "filterMode": "basic",
+          "filterOperator": "is",
+          "hide": false,
+          "isExpanded": false,
+          "locked": false,
+          "measureSearch": true,
+          "name": "StoreName",
+          "paneWidth": 200,
+          "selectAll": true,
+          "sheetDataItemAggregationType": "sum",
+          "singleSelect": false,
+          "sort": [
+            {
+              "columnId": "dim_store[StoreName]",
+              "columnName": "StoreName",
+              "direction": "ASC",
+              "id": "dim_store[StoreName]"
+            }
+          ],
+          "toolBarTrigger": false,
+          "topN": {
+            "displayOthers": true,
+            "otherLabel": "Others",
+            "rankMeasure": "",
+            "rankMeasureLabel": "",
+            "rankMode": "TOP",
+            "rankType": "value",
+            "rankValue": 5
+          },
+          "visualType": "FACET"
+        },
+        "filter": [],
+        "filterLevel": "visual",
+        "id": "filter_1793123634088_vzoadvc8f",
+        "isDaxMeasure": false,
+        "isDefault": true,
+        "isDefaultMeasure": false,
+        "pivotAssignments": [
+          {
+            "bucketId": "rows",
+            "columnName": "StoreName",
+            "columnType": "Column",
+            "contents": "",
+            "dataRoleType": "Grouping",
+            "dataType": "String",
+            "distinctValueCount": 0,
+            "formatString": "",
+            "id": "dim_store[StoreName]",
+            "isFlatHierarchy": false,
+            "name": "StoreName",
+            "order": 1,
+            "sourceId": "dim_store[StoreName]",
+            "sourceType": "PowerBI",
+            "tableName": "dim_store"
+          }
+        ],
+        "position": "RIGHT"
+      },
+      {
+        "bucketId": "ameasure",
+        "configuration": {
+          "alphaNumericValues": {
+            "equalValue": null,
+            "maxValue": null,
+            "minValue": null
+          },
+          "enableNumericToFacet": false,
+          "filterMode": "advanced",
+          "filterOperator": "between",
+          "hide": false,
+          "isExpanded": false,
+          "locked": false,
+          "measureSearch": true,
+          "name": "Total Revenue",
+          "paneWidth": 200,
+          "regex": "",
+          "scale": "none",
+          "selectAll": true,
+          "sheetDataItemAggregationType": "sum",
+          "singleSelect": false,
+          "slider": false,
+          "sort": [
+            {
+              "columnId": "fact_sales[Total Revenue]",
+              "columnName": "Total Revenue",
+              "direction": "ASC",
+              "id": "fact_sales[Total Revenue]"
+            }
+          ],
+          "toolBarTrigger": false,
+          "topN": {
+            "displayOthers": true,
+            "otherLabel": "Others",
+            "rankMeasure": "",
+            "rankMeasureLabel": "",
+            "rankMode": "TOP",
+            "rankType": "value",
+            "rankValue": 5
+          },
+          "visualType": "NUMERIC"
+        },
+        "filter": [],
+        "filterLevel": "visual",
+        "id": "filter_1793123658826_y1c14257h",
+        "isDaxMeasure": true,
+        "isDefault": true,
+        "isDefaultMeasure": true,
+        "pivotAssignments": [
+          {
+            "bucketId": "rows",
+            "columnName": "Region",
+            "columnType": "Column",
+            "contents": "",
+            "dataRoleType": "Grouping",
+            "dataType": "String",
+            "distinctValueCount": 0,
+            "formatString": "",
+            "id": "dim_store[Region]",
+            "isFlatHierarchy": false,
+            "name": "Region",
+            "order": 0,
+            "sourceId": "dim_store[Region]",
+            "sourceType": "PowerBI",
+            "tableName": "dim_store"
+          },
+          {
+            "bucketId": "rows",
+            "columnName": "StoreName",
+            "columnType": "Column",
+            "contents": "",
+            "dataRoleType": "Grouping",
+            "dataType": "String",
+            "distinctValueCount": 0,
+            "formatString": "",
+            "id": "dim_store[StoreName]",
+            "isFlatHierarchy": false,
+            "name": "StoreName",
+            "order": 1,
+            "sourceId": "dim_store[StoreName]",
+            "sourceType": "PowerBI",
+            "tableName": "dim_store"
+          },
+          {
+            "bucketId": "ameasure",
+            "columnName": "Total Revenue",
+            "columnType": "Measure",
+            "contents": "",
+            "customName": "Total Revenue",
+            "dataRoleType": "Measure",
+            "dataType": "Double",
+            "distinctValueCount": 0,
+            "formatString": "$#,0",
+            "id": "fact_sales[Total Revenue]",
+            "isFlatHierarchy": false,
+            "name": "Total Revenue",
+            "order": 0,
+            "sourceId": "fact_sales[Total Revenue]",
+            "sourceType": "PowerBI",
+            "tableName": "fact_sales"
+          },
+          {
+            "bucketId": "columns",
+            "columnName": "Year",
+            "columnType": "Column",
+            "contents": "",
+            "dataRoleType": "Grouping",
+            "dataType": "Int64",
+            "distinctValueCount": 0,
+            "formatString": "",
+            "id": "dim_date[Year]",
+            "isFlatHierarchy": false,
+            "name": "Year",
+            "order": 0,
+            "sourceId": "dim_date[Year]",
+            "sourceType": "PowerBI",
+            "tableName": "dim_date"
+          },
+          {
+            "bucketId": "columns",
+            "columnName": "MonthName",
+            "columnType": "Column",
+            "contents": "",
+            "dataRoleType": "Grouping",
+            "dataType": "String",
+            "distinctValueCount": 0,
+            "formatString": "",
+            "id": "dim_date[MonthName]",
+            "isFlatHierarchy": false,
+            "name": "MonthName",
+            "order": 1,
+            "sourceId": "dim_date[MonthName]",
+            "sourceType": "PowerBI",
+            "tableName": "dim_date"
+          }
+        ],
+        "position": "RIGHT"
+      },
+      {
+        "bucketId": "columns",
+        "configuration": {
+          "alphaNumericValues": {
+            "equalValue": null,
+            "maxValue": null,
+            "minValue": null
+          },
+          "enableNumericToFacet": false,
+          "filterMode": "basic",
+          "filterOperator": "is",
+          "hide": false,
+          "isExpanded": false,
+          "locked": false,
+          "measureSearch": true,
+          "name": "Year",
+          "paneWidth": 200,
+          "regex": "",
+          "scale": "none",
+          "selectAll": true,
+          "sheetDataItemAggregationType": "sum",
+          "singleSelect": false,
+          "slider": false,
+          "sort": [
+            {
+              "columnId": "dim_date[Year]",
+              "columnName": "Year",
+              "direction": "ASC",
+              "id": "dim_date[Year]"
+            }
+          ],
+          "toolBarTrigger": false,
+          "topN": {
+            "displayOthers": true,
+            "otherLabel": "Others",
+            "rankMeasure": "",
+            "rankMeasureLabel": "",
+            "rankMode": "TOP",
+            "rankType": "value",
+            "rankValue": 5
+          },
+          "visualType": "NUMERIC"
+        },
+        "filter": [],
+        "filterLevel": "visual",
+        "id": "filter_1793123931106_fla2kvg38",
+        "isDaxMeasure": false,
+        "isDefault": true,
+        "isDefaultMeasure": false,
+        "pivotAssignments": [
+          {
+            "bucketId": "columns",
+            "columnName": "Year",
+            "columnType": "Column",
+            "contents": "",
+            "dataRoleType": "Grouping",
+            "dataType": "Int64",
+            "distinctValueCount": 0,
+            "formatString": "",
+            "id": "dim_date[Year]",
+            "isFlatHierarchy": false,
+            "name": "Year",
+            "order": 0,
+            "sourceId": "dim_date[Year]",
+            "sourceType": "PowerBI",
+            "tableName": "dim_date"
+          }
+        ],
+        "position": "RIGHT"
+      },
+      {
+        "bucketId": "columns",
+        "configuration": {
+          "filterMode": "basic",
+          "filterOperator": "is",
+          "hide": false,
+          "isExpanded": false,
+          "locked": false,
+          "measureSearch": true,
+          "name": "MonthName",
+          "paneWidth": 200,
+          "selectAll": true,
+          "sheetDataItemAggregationType": "sum",
+          "singleSelect": false,
+          "sort": [
+            {
+              "columnId": "dim_date[MonthName]",
+              "columnName": "MonthName",
+              "direction": "ASC",
+              "id": "dim_date[MonthName]"
+            }
+          ],
+          "toolBarTrigger": false,
+          "topN": {
+            "displayOthers": true,
+            "otherLabel": "Others",
+            "rankMeasure": "",
+            "rankMeasureLabel": "",
+            "rankMode": "TOP",
+            "rankType": "value",
+            "rankValue": 5
+          },
+          "visualType": "FACET"
+        },
+        "filter": [],
+        "filterLevel": "visual",
+        "id": "filter_1793123940347_9enu5vdfk",
+        "isDaxMeasure": false,
+        "isDefault": true,
+        "isDefaultMeasure": false,
+        "pivotAssignments": [
+          {
+            "bucketId": "columns",
+            "columnName": "MonthName",
+            "columnType": "Column",
+            "contents": "",
+            "dataRoleType": "Grouping",
+            "dataType": "String",
+            "distinctValueCount": 0,
+            "formatString": "",
+            "id": "dim_date[MonthName]",
+            "isFlatHierarchy": false,
+            "name": "MonthName",
+            "order": 1,
+            "sourceId": "dim_date[MonthName]",
+            "sourceType": "PowerBI",
+            "tableName": "dim_date"
+          }
+        ],
+        "position": "RIGHT"
+      }
+    ],
+    "visualState": {
+      "annotationBox": {
+        "border": {
+          "color": "#D1D1D1",
+          "isEnabled": true,
+          "side": "all",
+          "width": 1
+        },
+        "color": "#333333",
+        "cornerRadius": {
+          "isCustomCornerRadius": false,
+          "isEnabled": true,
+          "radiusBottomLeft": 0,
+          "radiusBottomRight": 0,
+          "radiusTopLeft": 0,
+          "radiusTopRight": 0
+        },
+        "enabled": false,
+        "fontFamily": "\"Segoe UI\", wf_segoe-ui_normal, helvetica, arial, sans-serif",
+        "fontSize": 12,
+        "itemGap": 5,
+        "padding": {
+          "bottomPadding": 5,
+          "isCustomPaddingSize": false,
+          "isEnabled": true,
+          "leftPadding": 5,
+          "rightPadding": 5,
+          "topPadding": 5
+        },
+        "placement": "RIGHT",
+        "shadow": {
+          "angle": 135,
+          "blur": 8,
+          "color": "#E0E0E0",
+          "distance": 10,
+          "isEnabled": false,
+          "opacity": 70,
+          "placement": "outer",
+          "side": "bottom",
+          "width": 0
+        },
+        "size": 200,
+        "title": {
+          "color": "#333333",
+          "enabled": true,
+          "fontFamily": "\"Segoe UI\", wf_segoe-ui_normal, helvetica, arial, sans-serif",
+          "fontSize": 12,
+          "showTitle": true,
+          "showValue": true,
+          "showVariance": true,
+          "valueRenderRole": "Responsive",
+          "varianceIconType": "triangle",
+          "varianceRenderRole": "Responsive",
+          "varianceType": "both"
+        }
+      },
+      "chartCustomTitle": {
+        "customTitle": {
+          "containerMeta": {
+            "height": 45,
+            "width": 1353
+          },
+          "containerPosition": "top",
+          "elements": [
+            {
+              "align": "left",
+              "background": null,
+              "border": [],
+              "borderColor": "",
+              "borderRadius": "0px",
+              "borderWidth": "1px",
+              "containerBackground": null,
+              "content": "<span class='mention' data-value='{\"id\":\"[fields]\",\"fieldKey\":\"title\",\"key\":\"fields\"}'>[fields]</span><p><span style=\"font-size: 12px;\"><span class='mention' data-value='{\"id\":\"[scaling]\",\"fieldKey\":\"title\",\"key\":\"scaling\"}'>[scaling]</span></span></p>",
+              "dimension": {
+                "height": "30",
+                "width": "150"
+              },
+              "id": "left-col",
+              "layout": {
+                "h": 3,
+                "i": "left-col",
+                "static": false,
+                "w": 32,
+                "x": 0,
+                "y": 0
+              },
+              "marginBottom": "0px",
+              "marginLeft": "0px",
+              "marginRight": "0px",
+              "marginTop": "0px",
+              "position": {
+                "left": 0,
+                "top": 0
+              },
+              "shadowColor": "",
+              "shadowPosition": "",
+              "type": "DEFAULT_TITLE",
+              "verticalAlign": "MIDDLE"
+            }
+          ],
+          "layout": "left-col",
+          "layoutType": "CUSTOM"
+        },
+        "measureTitle": "",
+        "primaryTitle": "",
+        "secondaryTitle": ""
+      },
+      "columnDimensions": [
+        {
+          "externalKey": "dim_date[Year]",
+          "id": "17552261656529546594",
+          "isTimeDimension": true,
+          "label": "Year",
+          "timeIntervalUnit": "Year"
+        },
+        {
+          "externalKey": "dim_date[MonthName]",
+          "id": "6030661461443572473",
+          "isTimeDimension": true,
+          "label": "MonthName",
+          "timeIntervalUnit": "Month"
+        }
+      ],
+      "columnExpandCollapse": {
+        "columnExpandCollapse": {
+          "4512897010560567990": {
+            "expanded": true
+          }
+        },
+        "expandColumnToLastLevel": false
+      },
+      "embeddedSuperFilter": {
+        "superFilterAssignments": [
+          {
+            "configuration": {
+              "alphaNumericValues": {
+                "equalValue": null,
+                "maxValue": null,
+                "minValue": null
+              },
+              "enableNumericToFacet": false,
+              "filterMode": "basic",
+              "filterOperator": "is",
+              "hide": false,
+              "isExpanded": true,
+              "isSliderAndChartsEnabled": true,
+              "locked": false,
+              "measureFilter": {
+                "maxValue": null,
+                "minValue": null
+              },
+              "measureSearch": true,
+              "name": "Year",
+              "paneWidth": 200,
+              "regex": "",
+              "scale": "none",
+              "selectAll": true,
+              "selectAllState": "UNSELECTED",
+              "sheetDataItemAggregationType": "sum",
+              "singleSelect": false,
+              "slider": false,
+              "sort": [
+                {
+                  "columnId": "dim_date[Year]",
+                  "columnName": "Year",
+                  "direction": "ASC",
+                  "id": "dim_date[Year]"
+                }
+              ],
+              "toolBarTrigger": false,
+              "topN": {
+                "displayOthers": true,
+                "otherLabel": "Others",
+                "rankMeasure": "",
+                "rankMeasureLabel": "",
+                "rankMode": "TOP",
+                "rankType": "value",
+                "rankValue": 5
+              },
+              "visualType": "NUMERIC"
+            },
+            "filter": [
+              {
+                "columnDataType": [
+                  "Int64"
+                ],
+                "columnIds": [
+                  "dim_date[Year]"
+                ],
+                "columnNames": [
+                  "Year"
+                ],
+                "columnType": [
+                  "Column"
+                ],
+                "dataType": [
+                  "number"
+                ],
+                "filterType": "VALUES",
+                "sourceType": [
+                  "PowerBI"
+                ],
+                "tableNames": [
+                  "dim_date"
+                ],
+                "valuesFilter": [
+                  {
+                    "id": [
+                      2026
+                    ],
+                    "label": [
+                      2026
+                    ]
+                  }
+                ],
+                "valuesFilterApplicationType": "include"
+              }
+            ],
+            "filterLevel": "global",
+            "id": "filter_1793123750148_t8qz00xfq",
+            "pivotAssignments": [
+              {
+                "bucketId": "Category",
+                "columnName": "Year",
+                "columnType": "Column",
+                "contents": "",
+                "dataRoleType": "Grouping",
+                "dataType": "Int64",
+                "distinctValueCount": 0,
+                "formatString": "",
+                "id": "dim_date[Year]",
+                "isFlatHierarchy": false,
+                "isHierarchyItemInMeasure": false,
+                "name": "Year",
+                "order": 0,
+                "sourceId": "dim_date[Year]",
+                "sourceType": "PowerBI",
+                "tableName": "dim_date"
+              }
+            ],
+            "position": "RIGHT"
+          }
+        ]
+      },
+      "filterContextProperties": {
+        "filterContextDimensions": [],
+        "filterContextHash": null,
+        "filterContextHashMap": {},
+        "filterContextJson": {}
+      },
+      "globalStyles": {
+        "blankColumnLabel": "(Blank)",
+        "blankRowLabel": "(Blank)",
+        "chartScale": "universal",
+        "columnHierarchyFontStyle": "normal",
+        "columnHierarchyFontWeight": "normal",
+        "fontFamily": "\"Segoe UI\", wf_segoe-ui_normal, helvetica, arial, sans-serif",
+        "fontSize": "14",
+        "fontStyle": "normal",
+        "fontWeight": "normal",
+        "headerFontColor": "#333333",
+        "headerFontSize": "14px",
+        "headerFormat": false,
+        "headerHeight": 30,
+        "headerLabelOrient": "initial",
+        "hierarchyFontStyle": "normal",
+        "hierarchyfontWeight": "bold",
+        "isHeightUpdatedManually": false,
+        "kpiFontSize": 45,
+        "migrationVersion": 1,
+        "rowHeight": 26,
+        "showRowLabelEditor": false,
+        "subTotalFontWeight": "semiBold",
+        "textColor": "#333333",
+        "variableColor": "#0078D4",
+        "varianceBarFont": 12
+      },
+      "gridStyles": {
+        "bottomSpace": 0,
+        "categoryLabelColor": "#DDDDDD",
+        "chartSpacing": true,
+        "columnSpacing": "off",
+        "columnSpacingValue": 5,
+        "compactSplitLine": true,
+        "compactSplitLineColor": "#A6A6A6",
+        "direction": "ltr",
+        "enableCategoryLabelColor": false,
+        "gridBackground": "#FFFFFF",
+        "gridBorderLineColor": "#A6A6A6",
+        "gridBorderLinePosition": null,
+        "gridBorderLineStyle": "solid",
+        "gridBorderLineWidth": 0,
+        "headerGridLines": true,
+        "horizontalMinorGridColor": "#E6E6E6",
+        "horizontalMinorGridLines": "off",
+        "indentSpacing": 10,
+        "isLevelIndent": false,
+        "leftSpace": 0,
+        "lineStyleColor": "#666666",
+        "lineStyleFormat": "solid",
+        "majorGridColor": "#A6A6A6",
+        "majorGridLines": "off",
+        "migrationVersion": 1,
+        "rightSpace": 0,
+        "showColumnExpandCollapse": false,
+        "showExpandCollapse": true,
+        "showVAHighlight": true,
+        "titleAndChartSpace": 4,
+        "topSpace": 0,
+        "verticalMinorGridColor": "#E6E6E6",
+        "verticalMinorGridLines": "solid"
+      },
+      "layoutSizes": {
+        "bulletWidth": 300,
+        "chartWidth": 150,
+        "isMaximumChartWidthAllowed": false,
+        "isResponsive": false,
+        "labelWidth": 120,
+        "maximumChartWidth": 200,
+        "preferedWidthSelection": "measure",
+        "tableWidth": 80
+      },
+      "locale": "en-US",
+      "manage_measures": [
+        {
+          "id": "6130577993243468092",
+          "label": "Total Revenue",
+          "order": 0,
+          "visible": true
+        }
+      ],
+      "numberFormatting": {
+        "billions": "b",
+        "billionsFullText": "in Billions",
+        "billionsMediumText": "in b",
+        "customNullText": "",
+        "customZeroText": "",
+        "customizeScalingLabel": false,
+        "decimalSeperator": ".",
+        "dlCustomScalingFactor": "none",
+        "dlFlexibleScalingFactor": "auto",
+        "dlIBCSNoOfDecimal": 0,
+        "enableDataLabelFormatting": true,
+        "enablePrefixAsUnit": true,
+        "enableSuffixAsUnit": false,
+        "enabled": true,
+        "formatType": "default",
+        "ibcsformat": true,
+        "migrationVersion": 1,
+        "millions": "m",
+        "millionsFullText": "in Millions",
+        "millionsMediumText": "in m",
+        "negativeValueColor": "#FF000A",
+        "negativeValueFormat": "-x",
+        "neutralValueColor": "#B3B3B3",
+        "noOfDecimal": 2,
+        "noOfDecimalPercent": 2,
+        "positiveValueColor": "#82BA00",
+        "positiveValueFormat": "x",
+        "prefix": "",
+        "scalingFactor": "autoFixed",
+        "scalingTextType": "Full",
+        "semanticFormatting": false,
+        "showDataLabel": true,
+        "showNegativeSign": false,
+        "showNullAs": "blank",
+        "showPercentageSymbol": false,
+        "showScalingUnit": false,
+        "showTooltipAsUnit": false,
+        "showTooltipDecimal": false,
+        "showZeroAs": "zero",
+        "suffix": "",
+        "thousandSeperator": ",",
+        "thousands": "k",
+        "thousandsFullText": "in Thousands",
+        "thousandsMediumText": "in k",
+        "tooltipDecimal": "1",
+        "trillion": "t",
+        "trillionFullText": "in Trillions",
+        "trillionMediumText": "in t"
+      },
+      "persistConfigs": {
+        "resetPlanningThemes": true
+      },
+      "ranking_config": {
+        "exemptions": {},
+        "others_title": "Others",
+        "rank_rules": [],
+        "show_category_suffix": false,
+        "show_others": true
+      },
+      "rowDimensions": [
+        {
+          "externalKey": "dim_store[Region]",
+          "id": "4014554819349319260",
+          "isNative": true,
+          "label": "Region"
+        },
+        {
+          "externalKey": "dim_store[StoreName]",
+          "id": "6079112649758629542",
+          "isNative": true,
+          "label": "StoreName"
+        }
+      ],
+      "row_expand_state_config": {
+        "expand_till_descendant": {},
+        "grid_state": {
+          "Grid": "Expanded"
+        },
+        "max_level": null,
+        "rows": {}
+      },
+      "ruler": {
+        "activeSummaryGroup": null,
+        "disabled": {
+          "prevEnabledState": null,
+          "state": false
+        },
+        "enabled": false,
+        "rulerMeta": {
+          "loading": false,
+          "showNumbers": false,
+          "width": 20
+        }
+      },
+      "signDisplayOptions": {
+        "hide_result_sign": false,
+        "show_category_sign": false,
+        "show_positive_sign": false
+      },
+      "themeColors": {
+        "chartTheme": "trafficlights",
+        "enableRowHover": "rowAlternate",
+        "enableVarianceColor": false,
+        "invertVarianceColor": false,
+        "lineStyleRecentColor": "",
+        "measureOnlyHighlight": false,
+        "migrationVersion": 1,
+        "negativeColor": "#FF000A",
+        "positiveColor": "#82BA00",
+        "previousThemeType": "trafficlights",
+        "rowEvenColor": "#FFFFFF",
+        "rowHoverColor": "#fafafa",
+        "rowHoverTextColor": "#212121",
+        "rowOddColor": "#F5F5F5",
+        "tableThemeType": false,
+        "themeType": "trafficlights",
+        "valueColor": ""
+      },
+      "totalDisplayConfig": {
+        "grandTotalHeight": 10,
+        "subTotalHeight": 1,
+        "totalCustomTitle": {
+          "columnGrandTotalTitle": "Grand Total",
+          "columnSubTotalTitle": "none",
+          "grandTotalTitle": "All",
+          "splitTotalRowSuffix": "Total",
+          "steppedSubTotalText": "Total ",
+          "steppedSubTotalTitle": "none",
+          "totalColumnSuffix": "Total"
+        },
+        "totalsDisplay": {
+          "advancedSteppedLayout": false,
+          "removeSingleChildren": true,
+          "showColumnGTAsTable": true,
+          "showSubTotalsAsTable": false,
+          "showTotalAsTable": true,
+          "showVarSubTotalsAsTable": false,
+          "showVarTotalAsTable": false
+        }
+      },
+      "uiSettings": {
+        "aggregateOption": {
+          "avg": true,
+          "count": true,
+          "max": false,
+          "min": false,
+          "sum": true
+        },
+        "customScroll": false,
+        "dynamicRowIcon": true,
+        "enable": true,
+        "hideExpandLevel": {},
+        "scrollThickness": false,
+        "selectionBorder": true,
+        "showChildCount": false,
+        "showInfoRiverLogo": true,
+        "showRowDescendants": false,
+        "storedColumnTooltip": true
+      },
+      "visualStyles": {
+        "background": {
+          "backgroundColor": "#FFFFFF",
+          "isEnabled": false
+        },
+        "border": {
+          "color": "#DDDDDD",
+          "isEnabled": false,
+          "side": "all",
+          "width": 1
+        },
+        "cornerRadius": {
+          "isCustomCornerRadius": false,
+          "isEnabled": true,
+          "radiusBottomLeft": 0,
+          "radiusBottomRight": 0,
+          "radiusTopLeft": 0,
+          "radiusTopRight": 0
+        },
+        "isTooltipEnabled": true,
+        "padding": {
+          "bottomPadding": 5,
+          "isCustomPaddingSize": false,
+          "isEnabled": true,
+          "leftPadding": 5,
+          "rightPadding": 5,
+          "topPadding": 5
+        },
+        "rotation": {
+          "isEnabled": false,
+          "transform": 0
+        },
+        "shadow": {
+          "angle": 135,
+          "blur": 12,
+          "color": "#000000",
+          "distance": 10,
+          "isEnabled": false,
+          "opacity": 16,
+          "placement": "outer",
+          "side": "bottom",
+          "width": 3
+        },
+        "tooltipPageId": "auto",
+        "tooltipStyle": {
+          "backgroundColor": "#FFFFFF",
+          "bold": false,
+          "fontFamily": "Segoe UI",
+          "fontSize": 12,
+          "italic": false,
+          "labelColor": "#252423",
+          "underline": false,
+          "valueColor": "#252423"
+        },
+        "tooltipType": "default"
+      }
+    },
+    "visualStyles": {
+      "background": {
+        "backgroundColor": "#FFFFFF",
+        "isEnabled": false
+      },
+      "border": {
+        "color": "#DDDDDD",
+        "isEnabled": false,
+        "side": "all",
+        "width": 1
+      },
+      "cornerRadius": {
+        "isCustomCornerRadius": false,
+        "isEnabled": true,
+        "radiusBottomLeft": 0,
+        "radiusBottomRight": 0,
+        "radiusTopLeft": 0,
+        "radiusTopRight": 0
+      },
+      "isTooltipEnabled": true,
+      "padding": {
+        "bottomPadding": 5,
+        "isCustomPaddingSize": false,
+        "isEnabled": true,
+        "leftPadding": 5,
+        "rightPadding": 5,
+        "topPadding": 5
+      },
+      "rotation": {
+        "isEnabled": false,
+        "transform": 0
+      },
+      "shadow": {
+        "angle": 135,
+        "blur": 12,
+        "color": "#000000",
+        "distance": 10,
+        "isEnabled": false,
+        "opacity": 16,
+        "placement": "outer",
+        "side": "bottom",
+        "width": 3
+      },
+      "tooltipPageId": "auto",
+      "tooltipStyle": {
+        "backgroundColor": "#FFFFFF",
+        "bold": false,
+        "fontFamily": "Segoe UI",
+        "fontSize": 12,
+        "italic": false,
+        "labelColor": "#252423",
+        "underline": false,
+        "valueColor": "#252423"
+      },
+      "tooltipType": "default"
+    },
+    "visualType": 80
+  }
+}

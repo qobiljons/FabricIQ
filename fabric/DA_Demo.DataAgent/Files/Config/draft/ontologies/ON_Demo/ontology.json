@@ -1,0 +1,25 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/ontology/1.0.0/schema.json",
+  "artifactId": "a064962f-8166-b447-434b-2b3056c246c9",
+  "workspaceId": "00000000-0000-0000-0000-000000000000",
+  "displayName": "ON_Demo",
+  "elements": [
+    {
+      "id": "Projects",
+      "is_selected": true,
+      "display_name": "Projects",
+      "type": "ontology.entity",
+      "description": "Projects",
+      "children": []
+    },
+    {
+      "id": "UserRole",
+      "is_selected": true,
+      "display_name": "UserRole",
+      "type": "ontology.entity",
+      "description": "UserRole",
+      "children": []
+    }
+  ],
+  "entitiesWithUserAuthoredDescriptions": []
+}

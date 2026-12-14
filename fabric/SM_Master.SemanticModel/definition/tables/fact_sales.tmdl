@@ -1,0 +1,83 @@
+table fact_sales
+	lineageTag: 3029fde4-fdf3-463b-ae27-7429706ec962
+	sourceLineageTag: [dbo].[fact_sales]
+
+	measure 'Total Units' = SUM('fact_sales'[UnitsSold])
+		formatString: #,0
+		lineageTag: 5d2803d9-8c1d-4d7e-9e0d-e42589ab7dbb
+
+	measure 'Total Revenue' = SUM('fact_sales'[Revenue])
+		formatString: $#,0
+		lineageTag: a84a53b9-f8cc-49e7-84f8-8752d73ab87c
+
+	measure 'Total Cost' = SUM('fact_sales'[Cost])
+		formatString: $#,0
+		lineageTag: 3eb2d35a-4860-43f5-8063-fd0399246868
+
+	measure 'Gross Margin' = [Total Revenue] - [Total Cost]
+		formatString: $#,0
+		lineageTag: 4635bfb9-92d9-4cfe-a992-c2dd90916446
+
+	measure 'Gross Margin %' = DIVIDE([Gross Margin], [Total Revenue])
+		formatString: 0.0%
+		lineageTag: 26439eb5-6f89-469b-86f8-bfa48515b159
+
+	measure 'Revenue YTD' = TOTALYTD([Total Revenue], 'dim_date'[Date])
+		formatString: $#,0
+		lineageTag: 782c0632-01cf-4661-95b3-5659f4d6385f
+
+	measure 'Revenue LY' = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR('dim_date'[Date]))
+		formatString: $#,0
+		lineageTag: f9336b83-72f5-4ca9-8fc1-58971eeff9dc
+
+	measure 'Revenue YoY %' = DIVIDE([Total Revenue] - [Revenue LY], [Revenue LY])
+		formatString: 0.0%
+		lineageTag: 6063fad2-c0f0-489e-bd4e-c6437a041a15
+
+	measure 'Units LY' = CALCULATE([Total Units], SAMEPERIODLASTYEAR('dim_date'[Date]))
+		formatString: #,0
+		lineageTag: ad13f05e-8ec1-41a0-b00a-97afe7af8a71
+
+	column DateKey
+		dataType: int64
+		lineageTag: 44185777-1afc-4315-adc1-1ddf909fa325
+		summarizeBy: count
+		sourceColumn: DateKey
+
+	column StoreKey
+		dataType: string
+		lineageTag: eb116389-90ca-443b-9966-ad51928201a3
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+	column ProductKey
+		dataType: string
+		lineageTag: 92115e44-755d-4226-8681-fc2a5f72305a
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column UnitsSold
+		dataType: int64
+		lineageTag: 0bf666ee-564c-4bd5-866f-1fff9fce51b8
+		summarizeBy: sum
+		sourceColumn: UnitsSold
+
+	column Revenue
+		dataType: double
+		lineageTag: 9c223fef-7953-4b3d-b5ef-3f7b681fa552
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+	column Cost
+		dataType: double
+		lineageTag: 4731a839-a25a-4ddf-b9dc-89e7714818c1
+		summarizeBy: sum
+		sourceColumn: Cost
+
+	partition fact_sales = entity
+		mode: directLake
+		source
+			entityName: fact_sales
+			schemaName: dbo
+			expressionSource: DL_Lakehouse
+

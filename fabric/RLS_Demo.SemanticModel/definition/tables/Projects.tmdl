@@ -1,0 +1,37 @@
+table Projects
+
+	measure 'Total Budget' = SUM(Projects[Budget])
+
+	column ProjectId
+		dataType: int64
+		sourceColumn: ProjectId
+
+	column ProjectName
+		dataType: string
+		sourceColumn: ProjectName
+
+	column Budget
+		dataType: int64
+		sourceColumn: Budget
+
+	column Visibility
+		dataType: string
+		sourceColumn: Visibility
+
+	partition Projects = m
+		mode: import
+		source =
+				let
+					Source = #table(
+						type table [ProjectId = Int64.Type, ProjectName = text, Budget = Int64.Type, Visibility = text],
+						{
+							{1, "Website Redesign", 10000, "Public"},
+							{2, "Mobile App", 25000, "Public"},
+							{3, "CRM Migration", 40000, "Public"},
+							{4, "Merger Plan X", 500000, "Confidential"},
+							{5, "Salary Review 2026", 120000, "Confidential"}
+						}
+					)
+				in
+					Source
+

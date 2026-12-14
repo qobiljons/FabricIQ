@@ -1,0 +1,13 @@
+role RLS_Users
+	modelPermission: read
+
+	tablePermission Projects =
+			VAR _role =
+				LOOKUPVALUE(
+					UserRole[Role],
+					UserRole[Email], LOWER(USERPRINCIPALNAME())
+				)
+			RETURN
+				_role = "Admin"
+					|| ( _role = "Member" && Projects[Visibility] = "Public" )
+

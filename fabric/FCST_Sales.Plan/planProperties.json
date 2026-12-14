@@ -1,0 +1,166 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/plan/definition/PlanProperties/1.0.0/schema.json",
+  "properties": {
+    "adhocPresets": [],
+    "dataStreamerConfig": {
+      "enabled": false
+    },
+    "drillThroughConfig": {},
+    "entityAdditionalProps": {},
+    "favoriteCharts": [],
+    "homeLayout": {
+      "roles": []
+    },
+    "pageGroupingMeta": {
+      "pageGroupMapping": {},
+      "pageGroups": []
+    },
+    "reportPageTooltipEntities": [],
+    "syncSlicerConfig": [],
+    "syncVisualsState": {},
+    "theme": {
+      "appliedThemes": {
+        "1": {
+          "type": 3
+        }
+      },
+      "type": 3
+    },
+    "timeIntervalMapping": [],
+    "workloadLevelFilterAssignments": [
+      {
+        "configuration": {
+          "alphaNumericValues": {
+            "equalValue": null,
+            "maxValue": null,
+            "minValue": null
+          },
+          "enableNumericToFacet": false,
+          "filterMode": "basic",
+          "filterOperator": "is",
+          "hide": false,
+          "isExpanded": true,
+          "isSliderAndChartsEnabled": true,
+          "locked": false,
+          "measureFilter": {
+            "maxValue": null,
+            "minValue": null
+          },
+          "measureSearch": true,
+          "name": "Year",
+          "paneWidth": 200,
+          "regex": "",
+          "scale": "none",
+          "selectAll": true,
+          "selectAllState": "UNSELECTED",
+          "sheetDataItemAggregationType": "sum",
+          "singleSelect": false,
+          "slider": false,
+          "sort": [
+            {
+              "columnId": "dim_date[Year]",
+              "columnName": "Year",
+              "direction": "ASC",
+              "id": "dim_date[Year]"
+            }
+          ],
+          "toolBarTrigger": false,
+          "topN": {
+            "displayOthers": true,
+            "otherLabel": "Others",
+            "rankMeasure": "",
+            "rankMeasureLabel": "",
+            "rankMode": "TOP",
+            "rankType": "value",
+            "rankValue": 5
+          },
+          "visualType": "NUMERIC"
+        },
+        "filter": [
+          {
+            "columnDataType": [
+              "Int64"
+            ],
+            "columnIds": [
+              "dim_date[Year]"
+            ],
+            "columnNames": [
+              "Year"
+            ],
+            "columnType": [
+              "Column"
+            ],
+            "dataType": [
+              "number"
+            ],
+            "filterType": "VALUES",
+            "sourceType": [
+              "PowerBI"
+            ],
+            "tableNames": [
+              "dim_date"
+            ],
+            "valuesFilter": [
+              {
+                "id": [
+                  2026
+                ],
+                "label": [
+                  2026
+                ]
+              }
+            ],
+            "valuesFilterApplicationType": "include"
+          }
+        ],
+        "filterLevel": "global",
+        "id": "filter_1793123750148_t8qz00xfq",
+        "pivotAssignments": [
+          {
+            "bucketId": "Category",
+            "columnName": "Year",
+            "columnType": "Column",
+            "contents": "",
+            "dataRoleType": "Grouping",
+            "dataType": "Int64",
+            "distinctValueCount": 0,
+            "formatString": "",
+            "id": "dim_date[Year]",
+            "isFlatHierarchy": false,
+            "isHierarchyItemInMeasure": false,
+            "name": "Year",
+            "order": 0,
+            "sourceId": "dim_date[Year]",
+            "sourceType": "PowerBI",
+            "tableName": "dim_date"
+          }
+        ],
+        "position": "RIGHT"
+      }
+    ],
+    "workloadLevelQueryFilterAssignments": [],
+    "workloadLevelVariables": [],
+    "workloadModeConfig": {
+      "EDIT": {
+        "showBookmarksPane": false,
+        "showCommentsPane": false,
+        "showDataPane": true,
+        "showElementsPane": true,
+        "showFieldsPane": true,
+        "showFilterPane": true,
+        "showLumelAIPane": false,
+        "showPersonalizePane": false,
+        "showVariablesPane": false
+      },
+      "READ": {
+        "showBookmarksPane": false,
+        "showCommentsPane": false,
+        "showDataPane": false,
+        "showFilterPane": true,
+        "showLumelAIPane": false,
+        "showPersonalizePane": false,
+        "showVariablesPane": false
+      }
+    }
+  }
+}
