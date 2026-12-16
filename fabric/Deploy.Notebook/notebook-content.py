@@ -112,3 +112,83 @@ for name in [MODEL, AGENT]:
 # META   "language": "python",
 # META   "language_group": "synapse_pyspark"
 # META }
+
+# CELL ********************
+
+import base64, re
+import notebookutils
+import sempy.fabric as fabric
+
+MODEL, AGENT = "SM_BindTest", "DA_BindTest"
+
+api = fabric.FabricRestClient()
+WS = fabric.get_workspace_id()
+all_items = api.get(f"v1/workspaces/{WS}/items").json()["value"]
+known = {WS.lower(): "this workspace"}
+known.update({i["id"].lower(): f"this workspace's {i['type']} '{i['displayName']}'" for i in all_items})
+
+print("CHECK in workspace:", notebookutils.runtime.context["currentWorkspaceName"])
+for name in [MODEL, AGENT]:
+    item = next((i for i in all_items if i["displayName"] == name), None)
+    if not item:
+        print(f"\n{name}: not found in this workspace")
+        continue
+    print(f"\n{name}")
+    parts = api.post(f"v1/workspaces/{WS}/items/{item['id']}/getDefinition",
+                     lro_wait=True).json()["definition"]["parts"]
+    seen = set()
+    for p in parts:
+        text = base64.b64decode(p["payload"]).decode("utf-8", "ignore")
+        for line in text.splitlines():
+            if not re.search(r"Sql\.Database|onelake|workspaceId|artifactId|itemId", line, re.I):
+                continue
+            for g in re.findall(r"[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}", line):
+                if g.lower() not in seen:
+                    seen.add(g.lower())
+                    print("  ", g, "->", known.get(g.lower(), "ANOTHER WORKSPACE  <-- old connection"))
+    if not seen:
+        print("   no connection IDs found, check the lineage view")
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+import base64
+import sempy.fabric as fabric
+
+api = fabric.FabricRestClient()
+WS = fabric.get_workspace_id()
+all_items = api.get(f"v1/workspaces/{WS}/items").json()["value"]
+agent = next(i for i in all_items if i["displayName"] == "DA_BindTest")
+model = next(i for i in all_items if i["displayName"] == "SM_BindTest")
+print("this workspace     :", WS)
+print("this workspace's SM:", model["id"])
+
+parts = api.post(f"v1/workspaces/{WS}/items/{agent['id']}/getDefinition",
+                 lro_wait=True).json()["definition"]["parts"]
+for p in parts:
+    text = base64.b64decode(p["payload"]).decode("utf-8", "ignore")
+    print("\n=====", p["path"], "=====")
+    print(text[:1500])
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
