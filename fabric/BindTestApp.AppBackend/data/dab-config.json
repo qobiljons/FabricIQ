@@ -32,6 +32,11 @@
             "dbType": "NVARCHAR(MAX)",
             "nullable": false,
             "defaultValue": null
+          },
+          "tag": {
+            "dbType": "NVARCHAR(30)",
+            "nullable": true,
+            "defaultValue": null
           }
         },
         "constraints": {
