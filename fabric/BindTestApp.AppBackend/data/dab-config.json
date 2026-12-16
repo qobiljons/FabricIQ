@@ -90,11 +90,6 @@
             "dbType": "NVARCHAR(MAX)",
             "nullable": false,
             "defaultValue": null
-          },
-          "priority": {
-            "dbType": "NVARCHAR(20)",
-            "nullable": true,
-            "defaultValue": null
           }
         },
         "constraints": {
