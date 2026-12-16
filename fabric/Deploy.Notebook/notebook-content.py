@@ -180,6 +180,104 @@ print(f"Open {AGENT} and confirm it lists the 5 models. If not, add them with 'A
 
 # CELL ********************
 
+import base64, json, re, uuid
+import sempy.fabric as fabric
+
+N = 5
+api = fabric.FabricRestClient()
+WS = fabric.get_workspace_id()
+SCHEMA = "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition"
+TYPES = {"int64": "Int64", "string": "String", "double": "Double", "datetime": "DateTime",
+         "boolean": "Boolean", "decimal": "Decimal"}
+
+def get_items():
+    return api.get(f"v1/workspaces/{WS}/items").json()["value"]
+
+def find(name, kind):
+    return next((i for i in get_items() if i["displayName"] == name and i["type"] == kind), None)
+
+def get_parts(item_id):
+    return api.post(f"v1/workspaces/{WS}/items/{item_id}/getDefinition",
+                    lro_wait=True).json()["definition"]["parts"]
+
+def part(path, obj):
+    payload = base64.b64encode(json.dumps(obj, indent=2).encode("utf-8")).decode("ascii")
+    return {"path": path, "payload": payload, "payloadType": "InlineBase64"}
+
+def model_tables(model, fallback_table):
+    """Tables and columns of a semantic model, read from its definition."""
+    tables = []
+    for p in get_parts(model["id"]):
+        if not re.search(r"tables/.+\.tmdl$", p["path"]):
+            continue
+        text = base64.b64decode(p["payload"]).decode("utf-8")
+        name = re.search(r"^table\s+(.+)$", text, re.M).group(1).strip().strip("'")
+        head, *cols = re.split(r"^\s+column\s+", text, flags=re.M)
+        tag = re.search(r"lineageTag:\s*(\S+)", head)
+        children = []
+        for c in cols:
+            body = re.split(r"^\s+(?:partition|measure|hierarchy)\s", c, flags=re.M)[0]
+            dtype = re.search(r"dataType:\s*(\S+)", body)
+            ctag = re.search(r"lineageTag:\s*(\S+)", body)
+            children.append({"id": ctag.group(1) if ctag else str(uuid.uuid4()),
+                             "is_selected": True,
+                             "display_name": c.splitlines()[0].strip().strip("'"),
+                             "type": "semantic_model.column",
+                             "data_type": TYPES.get(dtype.group(1).lower(), "String") if dtype else "String",
+                             "description": None, "children": []})
+        tables.append({"id": tag.group(1) if tag else str(uuid.uuid4()), "is_selected": True,
+                       "display_name": name, "type": "semantic_model.table",
+                       "description": None, "children": children})
+    if not tables:   # definition not readable as TMDL: use the known test table
+        cols = [("id", "Int64"), ("name", "String")]
+        tables = [{"id": str(uuid.uuid4()), "is_selected": True, "display_name": fallback_table,
+                   "type": "semantic_model.table", "description": None,
+                   "children": [{"id": str(uuid.uuid4()), "is_selected": True, "display_name": c,
+                                 "type": "semantic_model.column", "data_type": t,
+                                 "description": None, "children": []} for c, t in cols]}]
+    return tables
+
+# ---------- create one agent per semantic model ----------
+for n in range(1, N + 1):
+    model_name, agent_name = f"SM_BindTest_{n}", f"DA_BindTest_{n}"
+    model = find(model_name, "SemanticModel")
+    if not model:
+        print(f"{agent_name}: SKIPPED, {model_name} not found")
+        continue
+    source = {"$schema": f"{SCHEMA}/dataSource/1.0.0/schema.json",
+              "artifactId": model["id"], "workspaceId": WS,
+              "dataSourceInstructions": None, "displayName": model_name,
+              "type": "semantic_model", "userDescription": None, "metadata": None,
+              "elements": model_tables(model, f"bind_test_{n}")}
+    definition = {"parts": [
+        part("Files/Config/data_agent.json", {"$schema": f"{SCHEMA}/dataAgent/2.1.0/schema.json"}),
+        part("Files/Config/draft/stage_config.json",
+             {"$schema": f"{SCHEMA}/stageConfiguration/1.0.0/schema.json", "aiInstructions": None}),
+        part(f"Files/Config/draft/semantic-model-{model_name}/datasource.json", source)]}
+    existing = find(agent_name, "DataAgent")
+    try:
+        if existing:
+            api.post(f"v1/workspaces/{WS}/items/{existing['id']}/updateDefinition",
+                     json={"definition": definition}, lro_wait=True)
+        else:
+            api.post(f"v1/workspaces/{WS}/items", lro_wait=True,
+                     json={"displayName": agent_name, "type": "DataAgent", "definition": definition})
+    except Exception as e:
+        print(f"{agent_name}: ERROR {str(e)[:300]}")
+
+# ---------- verify: read each agent back ----------
+print("\nVERIFY")
+for n in range(1, N + 1):
+    agent_name, model = f"DA_BindTest_{n}", find(f"SM_BindTest_{n}", "SemanticModel")
+    agent = find(agent_name, "DataAgent")
+    if not agent:
+        print(f"   {agent_name:<16} NOT CREATED")
+        continue
+    attached = any("semantic-model-" in p["path"] and model and
+                   model["id"] in base64.b64decode(p["payload"]).decode("utf-8", "ignore")
+                   for p in get_parts(agent["id"]))
+    print(f"   {agent_name:<16} " + (f"OK, source SM_BindTest_{n} attached" if attached
+                                     else "SOURCE MISSING"))
 
 # METADATA ********************
 

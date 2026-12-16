@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataAgent",
+    "displayName": "DA_BindTest_5"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2c069bc0-e06d-9a2e-40d1-436dca15252e"
+  }
+}
