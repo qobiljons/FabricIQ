@@ -1,6 +1,54 @@
 {
   "$schema": "https://github.com/Azure/data-api-builder/releases/latest/download/dab.draft.schema.json",
   "entities": {
+    "Note": {
+      "source": "Notes",
+      "permissions": [
+        {
+          "role": "authenticated",
+          "actions": [
+            {
+              "action": "*",
+              "policy": {
+                "database": "@claims.sub eq @item.user_id"
+              }
+            }
+          ]
+        }
+      ],
+      "x-schema": {
+        "fields": {
+          "id": {
+            "dbType": "UNIQUEIDENTIFIER",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "body": {
+            "dbType": "NVARCHAR(200)",
+            "nullable": false,
+            "defaultValue": null
+          },
+          "user_id": {
+            "dbType": "NVARCHAR(MAX)",
+            "nullable": false,
+            "defaultValue": null
+          }
+        },
+        "constraints": {
+          "primaryKey": {
+            "name": "PK_Notes",
+            "columns": [
+              "id"
+            ]
+          },
+          "foreignKeys": [],
+          "checkConstraints": [],
+          "uniqueConstraints": []
+        }
+      },
+      "relationships": null,
+      "mappings": null
+    },
     "Todo": {
       "source": "Todos",
       "permissions": [
@@ -41,6 +89,11 @@
           "user_id": {
             "dbType": "NVARCHAR(MAX)",
             "nullable": false,
+            "defaultValue": null
+          },
+          "priority": {
+            "dbType": "NVARCHAR(20)",
+            "nullable": true,
             "defaultValue": null
           }
         },
