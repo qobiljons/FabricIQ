@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "AppBackend",
+    "displayName": "BindTestApp"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4a20befe-2cf3-a31b-4558-f4d5cf3b69db"
+  }
+}
