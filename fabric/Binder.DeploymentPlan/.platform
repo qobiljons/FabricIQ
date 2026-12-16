@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DeploymentPlan",
+    "displayName": "Binder"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "74fb3123-7b8a-4af1-823b-eea37ac0a2b7"
+  }
+}

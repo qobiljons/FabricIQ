@@ -112,3 +112,78 @@ for name in [MODEL, AGENT]:
 # META   "language": "python",
 # META   "language_group": "synapse_pyspark"
 # META }
+
+# CELL ********************
+
+%pip install -q semantic-link-labs fabric-data-agent-sdk
+import time
+import sempy.fabric as fabric
+from sempy_labs import refresh_semantic_model
+from sempy_labs.directlake import generate_direct_lake_semantic_model
+
+LAKEHOUSE, AGENT, N = "LH_BindTest", "DA_BindTest_Multi", 5
+
+api = fabric.FabricRestClient()
+WS = fabric.get_workspace_id()
+
+def find(name, kind):
+    items = api.get(f"v1/workspaces/{WS}/items").json()["value"]
+    return next((i for i in items if i["displayName"] == name and i["type"] == kind), None)
+
+# 1. Lakehouse
+lh = find(LAKEHOUSE, "Lakehouse")
+if not lh:
+    api.post(f"v1/workspaces/{WS}/lakehouses", lro_wait=True,
+             json={"displayName": LAKEHOUSE, "creationPayload": {"enableSchemas": True}})
+    while not lh:
+        time.sleep(10)
+        lh = find(LAKEHOUSE, "Lakehouse")
+print("lakehouse:", LAKEHOUSE)
+
+# 2. Five tables with data, five semantic models
+for n in range(1, N + 1):
+    table, model = f"bind_test_{n}", f"SM_BindTest_{n}"
+    path = f"abfss://{WS}@onelake.dfs.fabric.microsoft.com/{lh['id']}/Tables/dbo/{table}"
+    (spark.range(1, 100 * n + 1).selectExpr("id", "concat('row ', id) AS name")
+          .write.format("delta").mode("overwrite").save(path))
+    generate_direct_lake_semantic_model(dataset=model, tables=[f"dbo.{table}"],
+                                        source=lh["id"], overwrite=True, refresh=False)
+    print(f"created {model} on {table} ({100 * n} rows)")
+
+for n in range(1, N + 1):
+    for attempt in range(3):
+        try:
+            refresh_semantic_model(dataset=f"SM_BindTest_{n}")
+            break
+        except Exception:
+            print(f"SM_BindTest_{n}: not ready, waiting 60 s")
+            time.sleep(60)
+
+# 3. One data agent that uses all five models
+try:
+    from fabric.dataagent.client import create_data_agent
+    agent = create_data_agent(AGENT)
+    for n in range(1, N + 1):
+        agent.add_datasource(f"SM_BindTest_{n}", type="semantic_model")
+    agent.publish()
+    print("data agent created:", AGENT)
+except Exception as e:
+    print("DATA AGENT STEP FAILED:", str(e)[:200])
+print(f"Open {AGENT} and confirm it lists the 5 models. If not, add them with 'Add sources'.")
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }

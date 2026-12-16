@@ -1,0 +1,10 @@
+$schema: https://developer.microsoft.com/json-schemas/fabric/item/deploymentPlan/definition/plan/1.0.0/schema.json
+version: 1.0.0
+groups:
+  - name: DP_SynapseNotebook
+    logicalId: 9caa143b-e3ca-4552-8850-a59ac6d555ba
+    postActions:
+      - name: DP_SynapseNotebook
+        job:
+          type: Execute
+          logicalId: 9caa143b-e3ca-4552-8850-a59ac6d555ba
