@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_Setup_BranchWorkspace"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7b1d2c7e-4f0a-4c57-9a55-3f2a6d1e9c01"
+  }
+}
