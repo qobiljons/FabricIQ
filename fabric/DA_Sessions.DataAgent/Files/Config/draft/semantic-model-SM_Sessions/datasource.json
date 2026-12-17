@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/dataSource/1.0.0/schema.json",
+  "artifactId": "d0fc2061-f9a3-a969-4572-b28aa535c556",
+  "workspaceId": "00000000-0000-0000-0000-000000000000",
+  "dataSourceInstructions": null,
+  "displayName": "SM_Sessions",
+  "type": "semantic_model",
+  "userDescription": null,
+  "metadata": null,
+  "elements": [
+    {
+      "id": "c32eac55-d130-4693-ba57-6067114ee7ae",
+      "is_selected": true,
+      "display_name": "bind_test_2",
+      "type": "semantic_model.table",
+      "description": null,
+      "children": [
+        {
+          "id": "3fa510e3-1e50-47c2-b7f2-dee072021929",
+          "is_selected": true,
+          "display_name": "id",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b491892f-d766-4814-9528-12c26e346d5f",
+          "is_selected": true,
+          "display_name": "name",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    }
+  ]
+}

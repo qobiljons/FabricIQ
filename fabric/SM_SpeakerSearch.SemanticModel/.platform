@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SM_SpeakerSearch"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1174f224-25ba-8f08-4f84-f9a9a8abb06f"
+  }
+}

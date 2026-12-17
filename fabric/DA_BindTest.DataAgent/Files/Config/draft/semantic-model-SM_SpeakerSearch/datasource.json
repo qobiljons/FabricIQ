@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/dataSource/1.0.0/schema.json",
+  "artifactId": "1174f224-25ba-8f08-4f84-f9a9a8abb06f",
+  "workspaceId": "00000000-0000-0000-0000-000000000000",
+  "dataSourceInstructions": null,
+  "displayName": "SM_SpeakerSearch",
+  "type": "semantic_model",
+  "userDescription": null,
+  "metadata": null,
+  "elements": [
+    {
+      "id": "1134f06d-deac-48a8-8559-291b6456c4b9",
+      "is_selected": true,
+      "display_name": "bind_test",
+      "type": "semantic_model.table",
+      "description": null,
+      "children": [
+        {
+          "id": "e604160e-455f-4f95-b148-983f785f2a94",
+          "is_selected": true,
+          "display_name": "id",
+          "type": "semantic_model.column",
+          "data_type": "Int64",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "a54a6ebf-ce7f-4069-abe2-b109ddd6289c",
+          "is_selected": true,
+          "display_name": "name",
+          "type": "semantic_model.column",
+          "data_type": "String",
+          "description": null,
+          "children": []
+        }
+      ]
+    }
+  ]
+}
